@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glimmer Marketplace</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-box">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html"><img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer</a>
+      </div>
+    
+      <!-- Hamburger Icon --> 
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 0 16 16">
+          <path fill="none" stroke="#dcbd89" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="m2.75 12.25h10.5m-10.5-4h10.5m-10.5-4h10.5" />
+        </svg>
+      </button>
+
+      <div class="nav-links">
+        <div class="search-bar">
+          <input type="text" placeholder="Search for products..." />
+          <button>Search</button>
+        </div>
+
+        <!-- Dropdown Categories -->
+        <div class="dropdown">
+          <button class="dropbtn">Categories ▾</button>
+          <div class="dropdown-content">
+            <a href="rtw.html">Ready-to-Wear</a>
+            <a href="tailor.html">Tailors</a>
+            <div class="sub-dropdown">
+              <a href="#" class="sub-dropbtn">Accessories ▸</a>
+              <div class="sub-dropdown-content">
+                <a href="shoes-bags.html">Shoes</a>
+                <a href="jewelleries.html">Jewelry</a>
+                <a href="hats.html">Bags</a>
+              </div>
+            </div>
+            <a href="others.html">Others</a>
+          </div>
+        </div>
+
+        <a href="job.html">Jobs</a>
+        <a href="cart.html">Cart</a>
+        <a href="signup.html">Register</a>
+        <a href="profile.html" class="profile-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24">
+            <g fill="none" stroke="#fff" stroke-width="1.5">
+              <path stroke-linejoin="round" d="M4 18a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/>
+              <circle cx="12" cy="7" r="3"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ===== LUXURY JEWELRY SECTION ===== -->
+    <section class="jewelry-section">
+      <h2 class="section-title">Luxury Jewelry Collection 💎</h2>
+
+      <div class="jewelry-grid">
+        <div class="jewelry-card">
+          <img src="images/jewellery1.png" alt="Gold Necklace">
+          <h3>Gold Necklace</h3>
+          <p class="price">₦55,000</p>
+          <button class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+
+        <div class="jewelry-card">
+          <img src="images/accessories2.png" alt="Diamond Earrings">
+          <h3>Diamond Earrings</h3>
+          <p class="price">₦75,000</p>
+          <button class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+
+        <div class="jewelry-card">
+          <img src="images/jewellery3.png" alt="Silver Bracelet">
+          <h3>Silver Bracelet</h3>
+          <p class="price">₦28,000</p>
+          <button class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+
+        <div class="jewelry-card">
+          <img src="images/jewellery2.png" alt="Luxury Set">
+          <h3>Luxury Set</h3>
+          <p class="price">₦28,000</p>
+          <button class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+
+        <div class="jewelry-card">
+          <img src="images/jewellery4.png" alt="Emerald Bracelet">
+          <h3>Emerald Bracelet</h3>
+          <p class="price">₦28,000</p>
+          <button class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+
+        <div class="jewelry-card">
+          <img src="images/accessories-set1.jpg" alt="Jewelry set">
+          <h3>Jewelry set</h3>
+          <p class="price">₦28,000</p>
+          <button class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+
+        <div class="jewelry-card">
+          <img src="images/accessories5.jpg" alt="Sling Bracelet">
+          <h3>Sling Bracelet</h3>
+          <p class="price">₦28,000</p>
+          <button class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+
+        <div class="jewelry-card">
+          <img src="images/accessories-bkgd.jpg" alt="Gold Bangle">
+          <h3>Gold Bangle</h3>
+          <p class="price">₦28,000</p>
+          <button class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-about">
+          <h3>Contact Us</h3>
+          <p>Email: support@glimmer.com</p>
+          <p>Phone: +234 901 234 5678</p>
+          <p>Address: 45 Eleganza Street, Lagos, Nigeria</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-to-buy.html">How to Buy</a></li>
+            <li><a href="how-to-sell.html">How to Sell</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+    </div>
+  </div>
+
+  <!-- JS (Add to Cart Function) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const addCartButtons = document.querySelectorAll(".add-cart-btn");
+
+      addCartButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const productCard = button.closest(".jewelry-card");
+          const name = productCard.querySelector("h3").textContent;
+          const price = productCard.querySelector(".price").textContent;
+          const image = productCard.querySelector("img").src;
+
+          // Retrieve existing cart
+          let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+          // Check if item already exists
+          const existingItem = cartItems.find((item) => item.name === name);
+
+          if (existingItem) {
+            existingItem.quantity += 1;
+          } else {
+            cartItems.push({
+              name,
+              price,
+              image,
+              quantity: 1,
+            });
+          }
+
+          // Save updated cart
+          localStorage.setItem("cartItems", JSON.stringify(cartItems));
+
+          // Redirect to cart page
+          window.location.href = "cart.html";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

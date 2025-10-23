@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glimmer Marketplace</title>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-box">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html"><img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer</a>
+      </div>
+    </nav>
+
+    <!-- POST FORM -->
+    <section class="post-form">
+      <h2>Share Your Look</h2>
+      <input type="text" id="caption" placeholder="Write a caption..." />
+      <input type="file" id="imageUpload" accept="image/*" />
+      <button id="postBtn">Post</button>
+    </section>
+
+    <!-- FEED SECTION -->
+    <section id="feed" class="feed-section">
+      <h2>Glimmer Outfit Feed</h2>
+      <div id="postsContainer"></div>
+    </section>
+
+  </div>
+
+  <!-- ✅ Only JS added -->
+  <script>
+    const postBtn = document.getElementById("postBtn");
+    const captionInput = document.getElementById("caption");
+    const imageUpload = document.getElementById("imageUpload");
+    const postsContainer = document.getElementById("postsContainer");
+
+    postBtn.addEventListener("click", () => {
+      const caption = captionInput.value.trim();
+      const file = imageUpload.files[0];
+
+      if (!caption && !file) {
+        alert("Please add a caption or upload a photo!");
+        return;
+      }
+
+      const postDiv = document.createElement("div");
+      postDiv.classList.add("post");
+
+      // Add uploaded image if any
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.alt = "Uploaded Outfit";
+          postDiv.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Add caption
+      if (caption) {
+        const captionText = document.createElement("p");
+        captionText.textContent = caption;
+        postDiv.appendChild(captionText);
+      }
+
+      // Display new post at top
+      postsContainer.prepend(postDiv);
+
+      // Reset inputs
+      captionInput.value = "";
+      imageUpload.value = "";
+    });
+  </script>
+</body>
+</html>

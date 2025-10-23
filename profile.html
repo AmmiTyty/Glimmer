@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glimmer Marketplace - Tailor Profile</title>
+
+  <!-- Google Fonts -->
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" /> -->
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-box">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html"><img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer</a>
+      </div>
+
+      <!-- Hamburger Icon -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 0 16 16">
+          <path fill="none" stroke="#dcbd89" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="m2.75 12.25h10.5m-10.5-4h10.5m-10.5-4h10.5" />
+        </svg>
+      </button>
+
+      <div class="nav-links">
+        <div class="search-bar">
+          <input type="text" placeholder="Search for products..." />
+          <button>Search</button>
+        </div>
+
+        <!-- Dropdown Categories -->
+        <div class="dropdown">
+          <button class="dropbtn">Categories ▾</button>
+          <div class="dropdown-content">
+            <a href="rtw.html">Ready-to-Wear</a>
+            <a href="tailor.html">Tailors</a>
+
+            <div class="sub-dropdown">
+              <a href="#" class="sub-dropbtn">Accessories ▸</a>
+              <div class="sub-dropdown-content">
+                <a href="shoes-bags.html">Shoes</a>
+                <a href="jewelleries.html">Jewelry</a>
+                <a href="hats.html">Bags</a>
+              </div>
+            </div>
+            <a href="others.html">Others</a>
+          </div>
+        </div>
+
+        <a href="job.html">Jobs</a>
+        <a href="cart.html">Cart</a>
+        <a href="signup.html">Register</a>
+        <a href="profile.html" class="profile-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24">
+            <g fill="none" stroke="#fff" stroke-width="1.5">
+              <path stroke-linejoin="round" d="M4 18a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/>
+              <circle cx="12" cy="7" r="3"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+    </nav>
+
+    <!-- PROFILE SECTION -->
+    <section class="profile-section">
+      <div class="profile-container">
+        <div class="profile-header">
+          <img src="images/glassesb-4.png" alt="User Avatar" class="profile-avatar" />
+          <div class="profile-info">
+            <h2 class="profile-name">Ammi’s Art</h2>
+            <p class="profile-bio">Creative fashion designer | Lover of color, art, and tech</p>
+            <button class="edit-profile-btn">Edit Profile</button>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-box">
+            <h3>120</h3>
+            <p>Posts</p>
+          </div>
+          <div class="stat-box">
+            <h3>3.5k</h3>
+            <p>Followers</p>
+          </div>
+          <div class="stat-box">
+            <h3>480</h3>
+            <p>Following</p>
+          </div>
+        </div>
+
+        <div class="profile-tabs">
+          <button class="tab active">My Posts</button>
+          <button class="tab">Saved</button>
+          <button class="tab">Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+
+        <div class="footer-about">
+          <h3>Contact Us</h3>
+          <p>Email: support@glimmer.com</p>
+          <p>Phone: +234 901 234 5678</p>
+          <p>Address: 45 Eleganza Street, Lagos, Nigeria</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-to-buy.html">How to Buy</a></li>
+            <li><a href="how-to-sell.html">How to Sell</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+    </div>
+  </div>
+
+  <!-- External JS -->
+  <script src="js/script.js"></script>
+
+  <!-- Inline JS to handle tab redirection -->
+  <script>
+    // Redirect to feed.html when "My Posts" is clicked
+    document.querySelector(".tab.active").addEventListener("click", () => {
+      window.location.href = "feed.html";
+    });
+
+    // Optional: Hamburger toggle for mobile
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Fitting Room | Glimmer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <h1> Glimmer Virtual Fitting Room</h1>
+    <a href="index.html" class="btn">← Back to Shop</a>
+  </header>
+
+  <main class="fitting-room">
+    <!-- CAMERA SECTION -->
+    <div class="camera-section">
+      <video id="camera" autoplay playsinline></video>
+      <canvas id="snapshot" style="display: none;"></canvas>
+
+      <!-- Try-on overlays -->
+      <img src="images/dress1.png" class="overlay" id="dress" style="display:none;" />
+      <img src="images/bag1.png" class="overlay" id="bag" style="display:none;" />
+      <img src="images/necklace.png" class="overlay" id="necklace" style="display:none;" />
+      <img src="images/glasses.png" class="overlay" id="glasses" style="display:none;" />
+      <img src="images/earrings.png" class="overlay" id="earrings" style="display:none;" />
+    </div>
+
+    <!-- CONTROL PANEL -->
+    <div class="tryon-panel">
+      <h2>Try It On </h2>
+
+      <div class="camera-controls">
+        <button class="tryon-btn" id="startCam">Start Camera</button>
+        <button class="tryon-btn" id="capturePhoto">Capture Photo</button>
+        <input type="file" accept="image/*" id="uploadImage" class="upload-btn" />
+      </div>
+
+      <button class="tryon-btn" onclick="toggleItem('dress')"> Dress</button>
+       <button class="tryon-btn" onclick="toggleItem('hair')"> hair</button>
+      <button class="tryon-btn" onclick="toggleItem('bag')"> Bag</button>
+      <button class="tryon-btn" onclick="toggleItem('necklace')"> Jewelry</button>
+      <button class="tryon-btn" onclick="toggleItem('glasses')"> Glasses</button>
+      <button class="tryon-btn" onclick="toggleItem('earrings')"> Earrings</button>
+
+      <button class="clear-btn" onclick="clearAll()">Clear All</button>
+    </div>
+  </main>
+
+  <!-- TensorFlow.js & FaceMesh -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/facemesh"></script>
+
+  <!-- Glimmer scripts -->
+  <script src="script.js"></script>
+  <script src="js/facemesh.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glimmer Marketplace</title>
+  <!-- 
+  Google Fonts -->
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" /> -->
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-box">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html"><img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer</a>
+      </div>
+    
+
+        <!-- Hamburger Icon --> 
+       <button class="hamburger" id="hamburger" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 0 16 16">
+          <path fill="none" stroke="#dcbd89" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="m2.75 12.25h10.5m-10.5-4h10.5m-10.5-4h10.5" />
+          </svg>
+        </button>
+
+      <div class="nav-links">
+        <div class="search-bar">
+          <input type="text" placeholder="Search for products..." />
+          <button>Search</button>
+        </div>
+
+        <!-- Dropdown Categories -->
+        <div class="dropdown">
+          <button class="dropbtn">Categories ▾</button>
+          <div class="dropdown-content">
+            <a href="rtw.html">Ready-to-Wear</a>
+            <a href="tailor.html">Tailors</a>
+
+            <div class="sub-dropdown">
+              <a href="#" class="sub-dropbtn">Accessories ▸</a>
+              <div class="sub-dropdown-content">
+                <a href="shoes-bags.html">Shoes</a>
+                <a href="jewelleries.html">Jewelry</a>
+                <a href="hats.html">Bags</a>
+              </div>
+            </div>
+            <a href="others.html">Others</a>
+          </div>
+        </div>
+
+        
+        <a href="job.html">Jobs</a>
+        <a href="cart.html">Cart</a>
+        <a href="signup.html">Register</a>
+        <a href="profile.html" class="profile-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="1.5"><path stroke-linejoin="round" d="M4 18a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="7" r="3"/></g></svg>
+        </a>
+        
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="text-glow">
+        <h1>Welcome to Glimmer</h1>
+        <h2>...Style Connect</h2>
+        <p>Your one-stop marketplace for all things fashion and more</p>
+      </div>
+      <a href="product.html" class="btn">Shop Now</a>
+    </section>
+
+   <!-- TRENDING SECTION -->
+<section class="trending">
+  <h2>Trending Now</h2>
+  <div class="trending-grid">
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/products11.png" alt="Elegant Dress" width="400">
+        <p>Elegant Dresses</p>
+      </a>
+      <p class="price">#12000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/fabric2.jpg" alt="Luxury Fabric" width="400">
+        <p>Luxury Fabrics</p>
+      </a>
+      <p class="price">#45000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/shoe-bag4.jpg" alt="Luxury Bags" width="400">
+        <p>Luxury Bags</p>
+      </a>
+      <p class="price">#180000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/accessories-set1.jpg" alt="Gold Jewelry" width="400">
+        <p>Gold Jewelry</p>
+      </a>
+      <p class="price">#95000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/glasses1.png" alt="Classy Accessories" width="400">
+        <p>Classy Accessories</p>
+      </a>
+      <p class="price">#65000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/fam1.png" alt="Family Set" width="400">
+        <p>Family Set</p>
+      </a>
+      <p class="price">#250000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/twinie10.png" alt="Mum and Me Luxury Wears" width="400">
+        <p>Mum & Me Luxury Wears</p>
+      </a>
+      <p class="price">#220000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/accessories1.png" alt="Lovely Hair Piece" width="400">
+        <p>Lovely Hair Piece</p>
+      </a>
+      <p class="price">#30000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/kid8.png" alt="Kiddies Fashion" width="400">
+        <p>Kiddies Fashion</p>
+      </a>
+      <p class="price">75000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/product2.jpg" alt="Total Glam" width="400">
+        <p>Total Glam</p>
+      </a>
+      <p class="price">#150000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/watch1.png" alt="Classy Watches" width="400">
+        <p>Classy Watches</p>
+      </a>
+      <p class="price">#130000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+    <div class="trend-card">
+      <a href="product.html">
+        <img src="images/product4.png" alt="Get Styled" width="400">
+        <p>Get Styled</p>
+      </a>
+      <p class="price">311000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- FEATURED VENDORS -->
+    <section class="vendors">
+      <h2>Featured Vendors</h2>
+      <div class="vendor-scroll">
+
+        <div class="vendor-card">
+          <img src="images/featured-vendor1.jpg" alt="Website Logo" width="200">
+          <h3>Luxe Stitches</h3>
+          <p>Tailor • Lagos</p>
+          <div class="rating">⭐️⭐️⭐️⭐️☆ (4.5)</div>
+          <p class="review">“Her finishing is top-notch!”</p>
+          <div class="vendor-buttons">
+            <button class="follow-btn">+ Follow</button>
+            <a href="vendor1.html" class="view-btn">View Shop</a>
+          </div>
+        </div>
+
+        <div class="vendor-card">
+          <img src="images/featured-vendor2.jpg" alt="Website Logo" width="200">
+          <h3>Amara’s Closet</h3>
+          <p>Ready-to-Wear • Abuja</p>
+          <div class="rating">⭐️⭐️⭐️⭐️⭐️ (5.0)</div>
+          <p class="review">“The dresses fit perfectly!”</p>
+          <div class="vendor-buttons">
+            <button class="follow-btn">+ Follow</button>
+            <a href="vendor2.html" class="view-btn">View Shop</a>
+          </div>
+        </div>
+
+        <div class="vendor-card">
+          <img src="images/featured-vendor3.jpg" alt="Website Logo" width="200">
+          <h3>Bijoux Jewelry</h3>
+          <p>Accessories • Ibadan</p>
+          <div class="rating">⭐️⭐️⭐️⭐️☆ (4.3)</div>
+          <p class="review">“Beautiful and elegant pieces.”</p>
+          <div class="vendor-buttons">
+            <button class="follow-btn">+ Follow</button>
+            <a href="vendor3.html" class="view-btn">View Shop</a>
+          </div>
+        </div>
+        <div class="vendor-card">
+          <img src="images/fam2.png" alt="Website Logo" width="300">
+          <h3>Ammi'Art</h3>
+          <p>Unisex Fashion House • Warri</p>
+          <div class="rating">⭐️⭐️⭐️⭐️☆ (4.3)</div>
+          <p class="review">“Beautiful and elegant pieces.”</p>
+          <div class="vendor-buttons">
+            <button class="follow-btn">+ Follow</button>
+            <a href="vendor4.html" class="view-btn">View Shop</a>
+          </div>
+        </div>
+        
+
+      </div>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="quick-links">
+      <h2>Explore More</h2>
+      <div class="quick-link-cards">
+        <a href="feed.html" class="card">Social Feed</a>
+        <a href="jobs.html" class="card">Job Board</a>
+        <a href="fitting-room.html" class="card">Virtual Fitting Room</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+
+        <div class="footer-about">
+          <h3>Contact Us</h3>
+          <p>Email: support@glimmer.com</p>
+          <p>Phone: +234 901 234 5678</p>
+          <p>Address: 45 Eleganza Street, Lagos, Nigeria</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-to-buy.html">How to Buy</a></li>
+            <li><a href="vendor-reg.html">How to Sell</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+     
+    </footer>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+    </div>
+
+  </div>
+
+  <!-- External JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>

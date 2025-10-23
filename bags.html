@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bags | Glimmer Marketplace</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Optional: Quick Styling for Bag Cards */
+    .bags-section {
+      padding: 40px 5%;
+      text-align: center;
+    }
+
+    .bags-section h2 {
+      font-size: 1.8rem;
+      color: #008D9C;
+      margin-bottom: 20px;
+    }
+
+    .bags-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .bag-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+      padding-bottom: 15px;
+    }
+
+    .bag-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .bag-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .bag-card h3 {
+      font-size: 1.05rem;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    .bag-card p {
+      color: #555;
+      font-size: 0.95rem;
+      margin: 8px 0;
+    }
+
+    .bag-card button {
+      background: #D4AF37;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+
+    .bag-card button:hover {
+      background: #b9962e;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-box">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+          <img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+        <a href="signup.html">Register</a>
+      </div>
+    </nav>
+
+    <!-- 👜 Bags Section -->
+    <section class="bags-section">
+      <h2 class="section-title">Trendy Bags Collection</h2>
+
+      <div class="bags-grid">
+        <div class="bag-card">
+          <img src="images/bag2.jpg" alt="Classic Crossbody">
+          <h3>Luxury Red Bag</h3>
+          <p>₦25,000</p>
+          <button onclick="addToCart('Classic Crossbody', 25000, 'images/bag2.jpg')">Add to Cart</button>
+        </div>
+
+        <div class="bag-card">
+          <img src="images/shoe-bag1.png" alt="Luxury Handbag">
+          <h3>Luxury Handbag and Shoes</h3>
+          <p>₦42,000</p>
+          <button onclick="addToCart('Luxury Handbag', 42000, 'images/shoe-bag1.png')">Add to Cart</button>
+        </div>
+
+        <div class="bag-card">
+          <img src="images/shoe-bag2.png" alt="Casual Sling Bag">
+          <h3>Diamond Encrusted</h3>
+          <p>₦18,000</p>
+          <button onclick="addToCart('Casual Sling Bag', 18000, 'images/shoe-bag2.png')">Add to Cart</button>
+        </div>
+
+        <div class="bag-card">
+          <img src="images/bag1.png" alt="Mini Shoulder Bag">
+          <h3>Woven Set</h3>
+          <p>₦20,000</p>
+          <button onclick="addToCart('Mini Shoulder Bag', 20000, 'images/shoe-bag3.jpg')">Add to Cart</button>
+        </div>
+
+        <div class="bag-card">
+          <img src="images/shoe-bag4.jpg" alt="Designer Handbag">
+          <h3>Designer Handbag</h3>
+          <p>₦55,000</p>
+          <button onclick="addToCart('Designer Handbag', 55000, 'images/shoe-bag4.jpg')">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-about">
+          <h3>Contact Us</h3>
+          <p>Email: support@glimmer.com</p>
+          <p>Phone: +234 901 234 5678</p>
+          <p>Address: 45 Eleganza Street, Lagos, Nigeria</p>
+        </div>
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-to-buy.html">How to Buy</a></li>
+            <li><a href="how-to-sell.html">How to Sell</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+    </div>
+
+  </div>
+
+  <!-- ✅ Add to Cart Script -->
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      // Check if the item already exists
+      let existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+
+      // Save back to localStorage
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      // Redirect to cart page
+      window.location.href = "cart.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glimmer Marketplace</title>
+  <!-- 
+  Google Fonts -->
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" /> -->
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-box">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html"><img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer</a>
+      </div>
+    
+
+        <!-- Hamburger Icon --> 
+       <button class="hamburger" id="hamburger" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 0 16 16">
+          <path fill="none" stroke="#dcbd89" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="m2.75 12.25h10.5m-10.5-4h10.5m-10.5-4h10.5" />
+          </svg>
+        </button>
+
+      <div class="nav-links">
+        <div class="search-bar">
+          <input type="text" placeholder="Search for products..." />
+          <button>Search</button>
+        </div>
+
+        <!-- Dropdown Categories -->
+        <div class="dropdown">
+          <button class="dropbtn">Categories ▾</button>
+          <div class="dropdown-content">
+            <a href="rtw.html">Ready-to-Wear</a>
+            <a href="tailor.html">Tailors</a>
+
+            <div class="sub-dropdown">
+              <a href="#" class="sub-dropbtn">Accessories ▸</a>
+              <div class="sub-dropdown-content">
+                <a href="shoes-bags.html">Shoes</a>
+                <a href="jewelleries.html">Jewelry</a>
+                <a href="hats.html">Bags</a>
+              </div>
+            </div>
+            <a href="others.html">Others</a>
+          </div>
+        </div>
+
+        
+        <a href="job.html">Jobs</a>
+        <a href="cart.html">Cart</a>
+        <a href="signup.html">Register</a>
+        <a href="profile.html" class="profile-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="1.5"><path stroke-linejoin="round" d="M4 18a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="7" r="3"/></g></svg>
+        </a>
+        
+      </div>
+    </nav>
+  <div class="auth-container">
+    <h1>Become a Vendor on <span class="highlight">Glimmer</span></h1>
+    <p class="intro">Join our growing family of creative fashion designers and showcase your brand to the world.</p>
+
+    <form class="vendor-form">
+      <div class="form-group">
+        <label for="businessName">Business Name</label>
+        <input type="text" id="businessName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ownerName">Full Name</label>
+        <input type="text" id="ownerName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Business Email</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Fashion Category</label>
+        <select id="category" required>
+          <option value="">Select category</option>
+          <option value="women">Women’s Wear</option>
+          <option value="men">Men’s Wear</option>
+          <option value="kids">Kids</option>
+          <option value="accessories">Accessories</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Create Password</label>
+        <input type="password" id="password" required>
+      </div>
+
+      <button type="submit" class="btn-register">Register as Vendor</button>
+
+      <p class="alt-text">Already registered as a vendor? <a href="signin.html">Sign in</a></p>
+      <p class="alt-text">Just shopping? <a href="signup.html">Sign up as a Buyer</a></p>
+    </form>
+  </div>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+
+        <div class="footer-about">
+          <h3>Contact Us</h3>
+          <p>Email: support@glimmer.com</p>
+          <p>Phone: +234 901 234 5678</p>
+          <p>Address: 45 Eleganza Street, Lagos, Nigeria</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-to-buy.html">How to Buy</a></li>
+            <li><a href="how-to-sell.html">How to Sell</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+     
+    </footer>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+    </div>
+
+  </div>
+
+  <!-- External JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+  <script src="auth.js"></script>
+</body>
+</html>

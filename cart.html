@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart | Glimmer Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ==== CART PAGE STYLING ==== */
+    body {
+      font-family: "Montserrat", sans-serif;
+      background-color: #f8f9f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 10px;
+      background-color: #008D9C;
+      color: #fff;
+    }
+
+    .cart-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 40px 10%;
+      gap: 30px;
+    }
+
+    #cartItems {
+      flex: 1;
+      min-width: 60%;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item img {
+      width: 90px;
+      height: 90px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .item-details {
+      flex: 1;
+      margin-left: 15px;
+    }
+
+    .item-details h4 {
+      font-size: 1rem;
+      margin: 0 0 5px;
+    }
+
+    .item-details p {
+      color: #666;
+      margin: 0;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-actions input {
+      width: 50px;
+      text-align: center;
+    }
+
+    .remove-btn {
+      background-color: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .remove-btn:hover {
+      background-color: #b02a37;
+    }
+
+    /* Order Summary */
+    .cart-summary {
+      flex: 0 0 30%;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+
+    .cart-summary h3 {
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      color: #008D9C;
+    }
+
+    .cart-summary p,
+    .cart-summary h4 {
+      font-size: 1rem;
+      margin: 10px 0;
+    }
+
+    .checkout-btn {
+      display: inline-block;
+      background-color: #D4AF37;
+      color: #fff;
+      text-align: center;
+      padding: 12px 20px;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-top: 15px;
+      transition: 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      background-color: #b9962e;
+    }
+
+    @media (max-width: 768px) {
+      .cart-container {
+        flex-direction: column;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html">
+        <img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="cart.html" class="active">Cart</a>
+      <a href="signup.html">Register</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>My Shopping Cart</h1>
+  </header>
+
+  <section class="cart-container">
+    <div id="cartItems"></div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <p id="subtotal">Subtotal: ₦0</p>
+      <p>Delivery: ₦1,000</p>
+      <h4 id="total">Total: ₦1,000</h4>
+      <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+    </div>
+  </section>
+
+  <footer class="footer-bottom">
+    <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+  </footer>
+
+  <!-- CART SCRIPT -->
+  <script>
+    function loadCart() {
+      const cartItemsContainer = document.getElementById("cartItems");
+      const subtotalElem = document.getElementById("subtotal");
+      const totalElem = document.getElementById("total");
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cartItemsContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "<p>Your cart is empty 🛍️</p>";
+        subtotalElem.textContent = "Subtotal: ₦0";
+        totalElem.textContent = "Total: ₦1,000";
+        return;
+      }
+
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        subtotal += item.price * item.quantity;
+
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="item-details">
+            <h4>${item.name}</h4>
+            <p>₦${item.price.toLocaleString()}</p>
+          </div>
+          <div class="item-actions">
+            <input type="number" min="1" value="${item.quantity}" onchange="updateQuantity(${index}, this.value)">
+            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+
+      subtotalElem.textContent = "Subtotal: ₦" + subtotal.toLocaleString();
+      totalElem.textContent = "Total: ₦" + (subtotal + 1000).toLocaleString();
+    }
+
+    function updateQuantity(index, newQty) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart[index].quantity = parseInt(newQty);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    // Initialize Cart on Load
+    document.addEventListener("DOMContentLoaded", loadCart);
+  </script>
+</body>
+</html>

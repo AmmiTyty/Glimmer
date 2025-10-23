@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Consultation | Glimmer Marketplace</title>
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="project-logo.png" alt="Glimmer Logo" class="logo-img"> Glimmer</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 0 16 16">
+        <path fill="none" stroke="#dcbd89" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+          d="m2.75 12.25h10.5m-10.5-4h10.5m-10.5-4h10.5" />
+      </svg>
+    </button>
+
+    <div class="nav-links">
+      <div class="search-bar">
+        <input type="text" placeholder="Search for products..." />
+        <button>Search</button>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">Categories ▾</button>
+        <div class="dropdown-content">
+          <a href="rtw.html">Ready-to-Wear</a>
+          <a href="tailor.html">Tailors</a>
+          <div class="sub-dropdown">
+            <a href="#" class="sub-dropbtn">Accessories ▸</a>
+            <div class="sub-dropdown-content">
+              <a href="shoes-bags.html">Shoes</a>
+              <a href="jewelleries.html">Jewelry</a>
+              <a href="hats.html">Bags</a>
+            </div>
+          </div>
+          <a href="others.html">Others</a>
+        </div>
+      </div>
+
+      <a href="job.html">Jobs</a>
+      <a href="cart.html">Cart</a>
+      <a href="signup.html">Register</a>
+      <a href="profile.html" class="profile-svg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="1.5"><path stroke-linejoin="round" d="M4 18a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="7" r="3"/></g></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="p-4 text-center">
+    <h1 class="page-title"> Book a Consultation</h1>
+
+    <div class="consult-grid">
+      <div class="card">
+        <h2> Personal Styling</h2>
+        <p>Need help choosing the perfect outfit or pairing accessories?  
+        Book a one-on-one session with our stylist team.</p>
+        <a href="#bookingForm" class="btn">Book Now</a>
+      </div>
+
+      <div class="card">
+        <h2>Business Coaching</h2>
+        <p>Join Ammi’s exclusive coaching sessions to grow your fashion brand or start a ready-to-wear business.</p>
+        <a href="#bookingForm" class="btn">Enroll Now</a>
+      </div>
+    </div>
+
+    <form id="bookingForm" class="booking-form">
+      <h2>Book a Session</h2>
+
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name" required>
+
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email" required>
+
+      <label>Session Type</label>
+      <select required>
+        <option>Personal Styling</option>
+        <option>Business Coaching</option>
+        <option>Virtual Fitting Help</option>
+      </select>
+
+      <label>Preferred Date</label>
+      <input type="date" required>
+
+      <label>Preferred Time</label>
+      <input type="time" required>
+
+      <button type="submit" class="btn-submit">Submit Booking</button>
+    </form>
+  </main>
+
+  <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+
+        <div class="footer-about">
+          <h3>Contact Us</h3>
+          <p>Email: support@glimmer.com</p>
+          <p>Phone: +234 901 234 5678</p>
+          <p>Address: 45 Eleganza Street, Lagos, Nigeria</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-to-buy.html">How to Buy</a></li>
+            <li><a href="how-to-sell.html">How to Sell</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+     
+    </footer>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+    </div>
+
+  </div>
+
+  <!-- External JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glimmer Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-box">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+          <img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer
+        </a>
+      </div>
+    
+      <!-- Hamburger Icon --> 
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 0 16 16">
+          <path fill="none" stroke="#dcbd89" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="m2.75 12.25h10.5m-10.5-4h10.5m-10.5-4h10.5" />
+        </svg>
+      </button>
+
+      <div class="nav-links">
+        <div class="search-bar">
+          <input type="text" placeholder="Search for products..." />
+          <button>Search</button>
+        </div>
+
+        <!-- Dropdown Categories -->
+        <div class="dropdown">
+          <button class="dropbtn">Categories ▾</button>
+          <div class="dropdown-content">
+            <a href="rtw.html">Ready-to-Wear</a>
+            <a href="tailor.html">Tailors</a>
+
+            <div class="sub-dropdown">
+              <a href="#" class="sub-dropbtn">Accessories ▸</a>
+              <div class="sub-dropdown-content">
+                <a href="shoes-bags.html">Shoes</a>
+                <a href="jewelleries.html">Jewelry</a>
+                <a href="hats.html">Bags</a>
+              </div>
+            </div>
+            <a href="others.html">Others</a>
+          </div>
+        </div>
+
+        <a href="job.html">Jobs</a>
+        <a href="cart.html">Cart</a>
+        <a href="signup.html">Register</a>
+        <a href="profile.html" class="profile-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24">
+            <g fill="none" stroke="#fff" stroke-width="1.5">
+              <path stroke-linejoin="round" d="M4 18a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/>
+              <circle cx="12" cy="7" r="3"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+    </nav>
+
+    <!-- TRENDING SECTION -->
+    <section class="trending">
+      <h2>All Products</h2>
+      <div class="trending-grid">
+
+        <!-- Product 1 -->
+        <div class="trend-card">
+          <img src="images/watch1.png" alt="Classy Watches" width="400">
+          <p>Classy Watches</p>
+          <p class="price">₦130</p>
+          <button class="add-cart" data-name="Classy Watches" data-price="130" data-image="images/watch1.png">Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="trend-card">
+          <img src="images/fabric2.jpg" alt="Luxury Fabrics" width="400">
+          <p>Luxury Fabrics</p>
+          <p class="price">₦90,000</p>
+          <button class="add-cart" data-name="Luxury Fabrics" data-price="90000" data-image="images/fabric2.jpg">Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="trend-card">
+          <img src="images/shoe-bag4.jpg" alt="Luxury Bags" width="400">
+          <p>Luxury Bags</p>
+          <p class="price">₦45,000</p>
+          <button class="add-cart" data-name="Luxury Bags" data-price="45000" data-image="images/shoe-bag4.jpg">Add to Cart</button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="trend-card">
+          <img src="images/accessories-set1.jpg" alt="Gold Jewelry" width="400">
+          <p>Gold Jewelry</p>
+          <p class="price">₦75,000</p>
+          <button class="add-cart" data-name="Gold Jewelry" data-price="75000" data-image="images/accessories-set1.jpg">Add to Cart</button>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="trend-card">
+          <img src="images/glasses1.png" alt="Classy Accessories" width="400">
+          <p>Classy Accessories</p>
+          <p class="price">₦20,000</p>
+          <button class="add-cart" data-name="Classy Accessories" data-price="20000" data-image="images/glasses1.png">Add to Cart</button>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="trend-card">
+          <img src="images/fam1.png" alt="Family Set" width="400">
+          <p>Family Set</p>
+          <p class="price">₦80,000</p>
+          <button class="add-cart" data-name="Family Set" data-price="80000" data-image="images/fam1.png">Add to Cart</button>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="trend-card">
+          <img src="images/twinie10.png" alt="Mum & Me Luxury Wears" width="400">
+          <p>Mum & Me Luxury Wears</p>
+          <p class="price">₦70,000</p>
+          <button class="add-cart" data-name="Mum & Me Luxury Wears" data-price="70000" data-image="images/twinie10.png">Add to Cart</button>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="trend-card">
+          <img src="images/accessories1.png" alt="Lovely Hair Piece" width="400">
+          <p>Lovely Hair Piece</p>
+          <p class="price">₦12,000</p>
+          <button class="add-cart" data-name="Lovely Hair Piece" data-price="12000" data-image="images/accessories1.png">Add to Cart</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="quick-links">
+      <h2>Explore More</h2>
+      <div class="quick-link-cards">
+        <a href="feed.html" class="card">Social Feed</a>
+        <a href="job.html" class="card">Job Board</a>
+        <a href="fitting-room.html" class="card">Virtual Fitting Room</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+
+        <div class="footer-about">
+          <h3>Contact Us</h3>
+          <p>Email: support@glimmer.com</p>
+          <p>Phone: +234 901 234 5678</p>
+          <p>Address: 45 Eleganza Street, Lagos, Nigeria</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-to-buy.html">How to Buy</a></li>
+            <li><a href="how-to-sell.html">How to Sell</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+    </div>
+
+  </div>
+
+  <!-- === ADD TO CART FUNCTIONALITY === -->
+  <script>
+    const cartButtons = document.querySelectorAll(".add-cart");
+
+    cartButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const name = button.getAttribute("data-name");
+        const price = button.getAttribute("data-price");
+        const image = button.getAttribute("data-image");
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ name, price, image, quantity: 1 });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        window.location.href = "cart.html";
+      });
+    });
+  </script>
+
+</body>
+</html>

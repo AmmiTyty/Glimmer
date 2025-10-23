@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Glimmer Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-box">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html"><img src="project-logo.png" alt="Glimmer Logo" class="logo-img">Glimmer</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 0 16 16">
+          <path fill="none" stroke="#dcbd89" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="m2.75 12.25h10.5m-10.5-4h10.5m-10.5-4h10.5" />
+        </svg>
+      </button>
+
+      <div class="nav-links">
+        <div class="search-bar">
+          <input type="text" placeholder="Search for products..." />
+          <button>Search</button>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropbtn">Categories ▾</button>
+          <div class="dropdown-content">
+            <a href="rtw.html">Ready-to-Wear</a>
+            <a href="tailor.html">Tailors</a>
+            <div class="sub-dropdown">
+              <a href="#" class="sub-dropbtn">Accessories ▸</a>
+              <div class="sub-dropdown-content">
+                <a href="shoes-bags.html">Shoes</a>
+                <a href="jewelleries.html">Jewelry</a>
+                <a href="hats.html">Bags</a>
+              </div>
+            </div>
+            <a href="others.html">Others</a>
+          </div>
+        </div>
+
+        <a href="job.html">Jobs</a>
+        <a href="cart.html">Cart</a>
+        <a href="signup.html">Register</a>
+        <a href="profile.html" class="profile-svg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24">
+            <g fill="none" stroke="#fff" stroke-width="1.5">
+              <path stroke-linejoin="round" d="M4 18a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/>
+              <circle cx="12" cy="7" r="3"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+    </nav>
+
+    <header>
+      <h1 class="check-h">Checkout</h1>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="checkout-container">
+      <form class="checkout-form" id="checkoutForm">
+        <h2>Delivery Details</h2>
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="text" id="address" placeholder="Address" required>
+        <input type="text" id="city" placeholder="City" required>
+        <input type="text" id="phone" placeholder="Phone Number" required>
+
+        <div class="pay-method">
+          <h2>Payment Method</h2>
+          <label><input type="radio" name="payment" value="Pay on Delivery" checked> Pay on Delivery</label><br>
+          <label><input type="radio" name="payment" value="Bank Transfer"> Bank Transfer</label><br>
+          <label><input type="radio" name="payment" value="Card Payment"> Card Payment</label><br>
+
+          <button type="submit" class="place-order-btn">Place Order</button>
+        </div>
+      </form>
+
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div id="cartItems"></div>
+        <p id="subtotal">Subtotal: ₦0</p>
+        <p>Delivery: ₦1,000</p>
+        <h4 id="total">Total: ₦0</h4>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-about">
+          <h3>Contact Us</h3>
+          <p>Email: support@glimmer.com</p>
+          <p>Phone: +234 901 234 5678</p>
+          <p>Address: 45 Eleganza Street, Lagos, Nigeria</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-to-buy.html">How to Buy</a></li>
+            <li><a href="how-to-sell.html">How to Sell</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Glimmer Marketplace. All rights reserved.</p>
+    </div>
+  </div>
+
+  <script>
+    // 🛒 Load Cart from LocalStorage
+    const cartItemsDiv = document.getElementById("cartItems");
+    const subtotalEl = document.getElementById("subtotal");
+    const totalEl = document.getElementById("total");
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cartItemsDiv.innerHTML = "";
+      let subtotal = 0;
+
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = "<p>Your cart is empty.</p>";
+      } else {
+        cart.forEach(item => {
+          subtotal += item.price;
+          const div = document.createElement("div");
+          div.classList.add("cart-item");
+          div.innerHTML = `
+            <p><strong>${item.name}</strong> - ₦${item.price.toLocaleString()}</p>
+          `;
+          cartItemsDiv.appendChild(div);
+        });
+      }
+
+      subtotalEl.textContent = `Subtotal: ₦${subtotal.toLocaleString()}`;
+      totalEl.textContent = `Total: ₦${(subtotal + 1000).toLocaleString()}`;
+    }
+
+    loadCart();
+
+    // ✅ Handle Place Order
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("🎉 Order placed successfully! Thank you for shopping with Glimmer.");
+      localStorage.removeItem("cart");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
